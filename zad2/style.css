@@ -1,0 +1,460 @@
+
+:root {
+  /* Exact Requested Palette */
+  --walnut: #453823;     /* Deep walnut brown */
+  --mahogany: #561F37;   /* Rich plum / mahogany */
+  --verdigris: #39A2AE;  /* Teal / verdigris */
+  --aqua: #55DBCB;       /* Bright aqua */
+  --mint: #75E4B3;       /* Mint green */
+
+  /* High-Contrast Craft Surfaces derived from palette */
+  --bg-canvas: color-mix(in srgb, var(--walnut) 4%, #ffffff);
+  --bg-card: #ffffff;
+  --border-subtle: color-mix(in srgb, var(--walnut) 16%, transparent);
+
+  /* Fluid Typography Scale (Linear interpolation: 20rem to 75rem) */
+  --fs-xs: clamp(0.75rem, 0.727rem + 0.114vw, 0.8125rem);
+  --fs-sm: clamp(0.875rem, 0.852rem + 0.114vw, 0.9375rem);
+  --fs-base: clamp(1rem, 0.955rem + 0.227vw, 1.125rem);
+  --fs-h3: clamp(1.125rem, 1.034rem + 0.455vw, 1.375rem);
+  --fs-h2: clamp(1.375rem, 1.239rem + 0.682vw, 1.75rem);
+  --fs-h1: clamp(2.125rem, 1.625rem + 2.5vw, 3.5rem);
+
+  /* Fluid Vertical & Horizontal Spacing Scale */
+  --space-2xs: clamp(0.375rem, 0.33rem + 0.227vw, 0.5rem);
+  --space-xs: clamp(0.625rem, 0.534rem + 0.455vw, 0.875rem);
+  --space-sm: clamp(1rem, 0.864rem + 0.682vw, 1.375rem);
+  --space-md: clamp(1.5rem, 1.227rem + 1.364vw, 2.25rem);
+  --space-lg: clamp(2.25rem, 1.795rem + 2.273vw, 3.5rem);
+  --space-xl: clamp(3rem, 2.273rem + 3.636vw, 5rem);
+
+  /* Typography Families & Radii */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--walnut);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--mint) 14%, transparent) 0%, transparent 45%),
+    radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--verdigris) 12%, transparent) 0%, transparent 45%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-md) var(--space-sm);
+  gap: var(--space-lg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   3. HEADER (FLEXBOX HERO BANNER)
+   ========================================================================== */
+header {
+  width: 100%;
+  max-width: 1040px;
+  background: linear-gradient(135deg, var(--walnut) 0%, var(--mahogany) 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-xs);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -15px color-mix(in srgb, var(--walnut) 35%, transparent);
+  border-bottom: 5px solid var(--aqua);
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 24px solid color-mix(in srgb, var(--mint) 14%, transparent);
+  pointer-events: none;
+}
+
+header h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+header p {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  color: var(--mint);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  letter-spacing: 0.01em;
+}
+
+header p::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 3px;
+  background-color: var(--aqua);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   4. MAIN LAYOUT (RESPONSIVE MULTI-COLUMN FLEXBOX)
+   ========================================================================== */
+main {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-md);
+}
+
+section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--walnut) 14%, transparent);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+section:hover {
+  border-color: var(--verdigris);
+  box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--verdigris) 25%, transparent);
+}
+
+main > section:nth-of-type(1) {
+  flex: 1 1 56%;
+  min-width: min(100%, 320px);
+  border-top: 4px solid var(--verdigris);
+}
+
+main > section:nth-of-type(2) {
+  flex: 1 1 36%;
+  min-width: min(100%, 280px);
+  background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--mint) 12%, #ffffff) 100%);
+  border-top: 4px solid var(--mahogany);
+}
+
+main > section:nth-of-type(3) {
+  flex: 1 1 100%;
+  border-top: 4px solid var(--mint);
+}
+
+main > section:nth-of-type(4) {
+  flex: 1 1 100%;
+  border-top: 4px solid var(--walnut);
+  gap: var(--space-md);
+}
+
+main > section:nth-of-type(5) {
+  flex: 1 1 46%;
+  min-width: min(100%, 300px);
+  border-top: 4px solid var(--aqua);
+}
+
+main > section:nth-of-type(6) {
+  flex: 1 1 46%;
+  min-width: min(100%, 300px);
+  border-top: 4px solid var(--verdigris);
+}
+
+/* ==========================================================================
+   5. SECTION TYPOGRAPHY & CONTENT DETAILS
+   ========================================================================== */
+h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--mahogany);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-2xs);
+  border-bottom: 2px solid color-mix(in srgb, var(--verdigris) 25%, transparent);
+}
+
+h2::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background-color: var(--verdigris);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+p {
+  color: var(--walnut);
+}
+
+strong {
+  color: var(--mahogany);
+  font-weight: 700;
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--mint) 45%, transparent) 62%);
+  padding: 0 2px;
+}
+
+address {
+  font-style: normal;
+  line-height: 1.85;
+  color: var(--walnut);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+address a {
+  color: var(--mahogany);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid var(--aqua);
+  align-self: flex-start;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+address a:hover,
+address a:focus-visible {
+  background-color: var(--aqua);
+  color: var(--walnut);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+/* ==========================================================================
+   6. FLEX PILLS FOR SKILLS (SECTION 3)
+   ========================================================================== */
+main > section:nth-of-type(3) ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+main > section:nth-of-type(3) li {
+  background-color: var(--walnut);
+  color: var(--mint);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--walnut);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+main > section:nth-of-type(3) li::before {
+  content: "✦";
+  color: var(--aqua);
+  font-size: 0.85em;
+}
+
+/* ==========================================================================
+   7. EXPERIENCE ARTICLES & TIMELINE RHYTHM (SECTION 4)
+   ========================================================================== */
+article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding-left: var(--space-sm);
+  border-left: 3px solid var(--verdigris);
+  position: relative;
+}
+
+article::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 6px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background-color: var(--aqua);
+  border: 3px solid var(--walnut);
+}
+
+article h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--walnut);
+}
+
+article > p {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--mahogany);
+  margin-bottom: var(--space-2xs);
+}
+
+article time {
+  color: var(--verdigris);
+  font-weight: 700;
+}
+
+article ul,
+main > section:nth-of-type(5) ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+article li,
+main > section:nth-of-type(5) li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: var(--walnut);
+}
+
+article li::before,
+main > section:nth-of-type(5) li::before {
+  content: "▪";
+  position: absolute;
+  left: 0;
+  color: var(--verdigris);
+  font-weight: bold;
+}
+
+main > section:nth-of-type(5) time {
+  font-weight: 700;
+  color: var(--mahogany);
+}
+
+/* ==========================================================================
+   8. PROJECT FLEX PILLS & LINKS (SECTION 6)
+   ========================================================================== */
+main > section:nth-of-type(6) ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+main > section:nth-of-type(6) li {
+  flex: 1 1 auto;
+}
+
+main > section:nth-of-type(6) a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background-color: color-mix(in srgb, var(--verdigris) 12%, #ffffff);
+  color: var(--walnut);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--verdigris);
+  transition: all 0.2s ease;
+}
+
+main > section:nth-of-type(6) a::after {
+  content: "↗";
+  font-weight: 700;
+  color: var(--mahogany);
+  transition: transform 0.2s ease;
+}
+
+main > section:nth-of-type(6) a:hover,
+main > section:nth-of-type(6) a:focus-visible {
+  background-color: var(--verdigris);
+  color: #ffffff;
+  border-color: var(--walnut);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--verdigris) 60%, transparent);
+}
+
+main > section:nth-of-type(6) a:hover::after {
+  color: var(--mint);
+  transform: translate(2px, -2px);
+}
+
+/* ==========================================================================
+   9. FOOTER (GDPR / RODO CLAUSE)
+   ========================================================================== */
+footer {
+  width: 100%;
+  max-width: 1040px;
+  background-color: var(--walnut);
+  color: color-mix(in srgb, var(--mint) 85%, #ffffff);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-top: 3px solid var(--mint);
+}
+
+footer p {
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  color: inherit;
+  max-width: 78ch;
+}
+
+/* ==========================================================================
+   10. PRINT STYLESHEET READINESS
+   ========================================================================== */
+@media print {
+  body {
+    background: #ffffff;
+    padding: 0;
+    gap: 1rem;
+  }
+
+  header {
+    background: var(--walnut) !important;
+    color: #ffffff !important;
+    box-shadow: none;
+    padding: 1.25rem;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  section, footer {
+    box-shadow: none;
+    break-inside: avoid;
+    padding: 1rem;
+  }
+
+  main > section:nth-of-type(3) li {
+    background-color: var(--walnut) !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
